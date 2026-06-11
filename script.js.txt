@@ -1,0 +1,189 @@
+let tasks =
+JSON.parse(
+localStorage.getItem("tasks")
+) || [
+
+"🌞 起床整理棉被",
+"🪥 刷牙洗臉",
+"🥣 吃早餐",
+"📚 完成功課",
+"📖 閱讀20分鐘",
+"🏃 運動30分鐘",
+"🧸 整理玩具",
+"🌙 睡前刷牙"
+
+];
+
+let completed =
+JSON.parse(
+localStorage.getItem("completed")
+) || [];
+
+let totalStars =
+parseInt(
+localStorage.getItem("totalStars")
+) || 0;
+
+const taskList =
+document.getElementById("taskList");
+
+function renderTasks(){
+
+taskList.innerHTML="";
+
+tasks.forEach((task,index)=>{
+
+const div =
+document.createElement("div");
+
+div.className="task-card";
+
+if(completed.includes(index)){
+div.classList.add("completed");
+}
+
+div.innerHTML=`
+<input
+type="checkbox"
+${completed.includes(index) ? "checked" : ""}
+onchange="toggleTask(${index})">
+
+<span>${task}</span>
+`;
+
+taskList.appendChild(div);
+
+});
+
+updateStats();
+}
+
+function toggleTask(index){
+
+if(completed.includes(index)){
+
+completed=
+completed.filter(i=>i!==index);
+
+}else{
+
+completed.push(index);
+
+totalStars++;
+
+}
+
+localStorage.setItem(
+"completed",
+JSON.stringify(completed)
+);
+
+localStorage.setItem(
+"totalStars",
+totalStars
+);
+
+updateStats();
+
+if(completed.length===tasks.length){
+
+document.getElementById("popup")
+.style.display="flex";
+
+}
+}
+
+function updateStats(){
+
+document.getElementById(
+"todayStars"
+).textContent=
+completed.length;
+
+document.getElementById(
+"totalStars"
+).textContent=
+totalStars;
+
+let percent=
+(completed.length/tasks.length)*100;
+
+document.getElementById(
+"progressFill"
+).style.width=
+percent+"%";
+
+document.getElementById(
+"progressText"
+).textContent=
+${completed.length} / ${tasks.length} 完成;
+
+}
+
+function addTask(){
+
+const input =
+document.getElementById("newTask");
+
+const value =
+input.value.trim();
+
+if(!value) return;
+
+tasks.push("⭐ "+value);
+
+localStorage.setItem(
+"tasks",
+JSON.stringify(tasks)
+);
+
+input.value="";
+
+renderTasks();
+}
+
+function redeem(stars){
+
+if(totalStars<stars){
+
+alert("星星不足喔！");
+return;
+}
+
+totalStars -= stars;
+
+localStorage.setItem(
+"totalStars",
+totalStars
+);
+
+alert(
+成功兌換 ${stars} 星獎勵！
+);
+
+updateStats();
+}
+
+function resetDay(){
+
+if(confirm("確定重置今日任務嗎？")){
+
+completed=[];
+
+localStorage.setItem(
+"completed",
+JSON.stringify([])
+);
+
+renderTasks();
+
+}
+}
+
+function closePopup(){
+
+document.getElementById("popup")
+.style.display="none";
+}
+
+renderTasks();

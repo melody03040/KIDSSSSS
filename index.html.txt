@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 小小太空探險家任務中心</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="stars-bg"></div>
+
+<div class="container">
+
+    <div class="header">
+        <div class="astronaut">🚀👦</div>
+        <h1>小小太空探險家任務中心</h1>
+        <p>完成任務獲得星星獎勵</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            ⭐ 今日星星
+            <h2 id="todayStars">0</h2>
+        </div>
+
+        <div class="card">
+            🏆 累積星星
+            <h2 id="totalStars">0</h2>
+        </div>
+
+    </div>
+
+    <div class="progress-box">
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="progressText">0 / 0 完成</p>
+    </div>
+
+    <div id="taskList">
+
+    </div>
+
+    <div class="add-task">
+
+        <input
+        type="text"
+        id="newTask"
+        placeholder="新增任務">
+
+        <button onclick="addTask()">
+            ➕ 新增
+        </button>
+
+    </div>
+
+    <div class="reward-section">
+
+        <h3>🎁 星星寶箱</h3>
+
+        <div class="reward-grid">
+
+            <button onclick="redeem(10)">
+                ⭐10 點心
+            </button>
+
+            <button onclick="redeem(20)">
+                ⭐20 冰淇淋
+            </button>
+
+            <button onclick="redeem(30)">
+                ⭐30 扭蛋
+            </button>
+
+            <button onclick="redeem(50)">
+                ⭐50 玩具
+            </button>
+
+        </div>
+
+    </div>
+
+    <button class="reset-btn" onclick="resetDay()">
+        🔄 重置今日任務
+    </button>
+
+</div>
+
+<div id="popup" class="popup">
+
+    <div class="popup-content">
+
+        <h2>🎉 太棒了！</h2>
+
+        <p>今天任務全部完成！</p>
+
+        <div class="big-stars">
+            ⭐⭐⭐⭐⭐⭐⭐⭐
+        </div>
+
+        <button onclick="closePopup()">
+            我知道了
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
